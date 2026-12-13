@@ -1,0 +1,79 @@
+# Pete Repeat
+
+A memory game inspired by the classic Simon toy. Each round adds a colour to the sequence, and you repeat it from memory as it gets longer and faster.
+
+I first built it while learning JavaScript and later redesigned it with a console-style interface, full-sequence playback and a saved best score.
+
+## How to play
+
+1. Press **Start** (or any key on desktop).
+2. Watch the pads light up in sequence.
+3. Repeat the sequence by clicking or tapping the pads in the same order.
+4. Each round adds one more colour. One wrong pad ends the game.
+
+## Features
+
+- Replays the full sequence each round, and speeds up as levels increase
+- Best score saved in the browser between visits
+- Works with mouse, touch and keyboard (Tab and Enter)
+- Responsive layout that scales the board to any screen
+- Respects the reduced-motion accessibility setting
+- Sound for each pad and for a wrong answer
+
+## Tech stack
+
+| Technology | Used for |
+| --- | --- |
+| HTML5 | Semantic markup, with real `<button>` elements for each pad |
+| CSS3 | Custom properties, Grid, `aspect-ratio`, keyframe animation, `min()` and `clamp()` for responsive sizing |
+| JavaScript | Game logic, sequence timing and state |
+| jQuery 4 | DOM updates and event handling |
+| HTML5 Audio | Pad and error sounds |
+| localStorage | Saving the best score |
+| Vercel | Hosting |
+
+No frameworks or build step, just static files.
+
+## Run locally
+
+```bash
+git clone https://github.com/GSS-99/pete-repeat.git
+cd pete-repeat
+```
+
+Then open `index.html` in your browser. For sounds to work reliably, serve the folder instead, for example with the VS Code Live Server extension or:
+
+```bash
+npx serve .
+```
+
+## Project structure
+
+```
+pete-repeat/
+├── index.html
+├── styles.css
+├── game.js
+├── screenshot.png
+└── sounds/
+    ├── red.mp3
+    ├── blue.mp3
+    ├── green.mp3
+    ├── yellow.mp3
+    └── wrong.mp3
+```
+
+## What I learned
+
+- Managing game state and timing with `setTimeout` and callbacks
+- Handling user input and preventing it while the sequence plays
+- Selecting and updating the DOM with jQuery
+- Building a responsive, accessible interface with modern CSS
+
+## Credits
+
+Inspired by Simon, the electronic memory game. Simon is a trademark of Hasbro. This project is not affiliated with or endorsed by Hasbro.
+
+## Author
+
+**Gonzalo Salas**, frontend developer
