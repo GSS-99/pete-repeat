@@ -1,53 +1,287 @@
+/* ---------- Tokens ---------- */
+
+:root {
+  --room: #011F3F;        /* original background, kept */
+  --shell: #00142B;       /* console body */
+  --cream: #FEF2BF;       /* original title colour, now the hub face */
+  --muted: #93A8C4;
+  --fail: #5A1020;
+
+  --green-off: #1C5638;
+  --green-on: #45E38D;
+  --red-off: #6B2230;
+  --red-on: #FF5A6E;
+  --yellow-off: #776220;
+  --yellow-on: #FFD94D;
+  --blue-off: #1E3D76;
+  --blue-on: #5E9DFF;
+
+  /* The console scales with the smaller of width and height */
+  --size: min(86vw, 58vh, 32rem);
+  --gap: calc(var(--size) * 0.035);
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
-  text-align: center;
-  background-color: #011F3F;
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background-color: var(--room);
+  color: var(--cream);
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.5s ease;
 }
 
-#level-title {
-  font-family: 'Press Start 2P', cursive;
-  font-size: 3rem;
-  margin:  5%;
-  color: #FEF2BF;
+body.game-over {
+  background-color: var(--fail);
+  transition: none;
 }
 
-.container {
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.25rem, 4vh, 2.5rem);
+  padding: 1.5rem 1rem;
+}
+
+/* ---------- Header ---------- */
+
+.masthead {
+  width: var(--size);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(2.5rem, 9vw, 4rem);
+  font-weight: 800;
+  font-variation-settings: "opsz" 96;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.best {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+#best {
+  margin-left: 0.25em;
+  font-weight: 800;
+  color: var(--cream);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Console ---------- */
+
+.console {
+  position: relative;
+  width: var(--size);
+  aspect-ratio: 1;
+  padding: var(--gap);
+  border-radius: 50%;
+  background: var(--shell);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.05),
+    0 2.5rem 4rem -1.5rem rgba(0, 0, 0, 0.65);
+}
+
+.pads {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+  width: 100%;
+  height: 100%;
+}
+
+.pad {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  cursor: default;
+  transition:
+    background-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.08s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pad.green  { background-color: var(--green-off);  border-top-left-radius: 100%; }
+.pad.red    { background-color: var(--red-off);    border-top-right-radius: 100%; }
+.pad.yellow { background-color: var(--yellow-off); border-bottom-left-radius: 100%; }
+.pad.blue   { background-color: var(--blue-off);   border-bottom-right-radius: 100%; }
+
+/* Lit: the pad switches on like the light behind the plastic */
+.pad.lit {
+  transition-duration: 0.04s;
+}
+
+.pad.green.lit  { background-color: var(--green-on);  box-shadow: 0 0 2.5rem 0.25rem rgba(69, 227, 141, 0.5); }
+.pad.red.lit    { background-color: var(--red-on);    box-shadow: 0 0 2.5rem 0.25rem rgba(255, 90, 110, 0.5); }
+.pad.yellow.lit { background-color: var(--yellow-on); box-shadow: 0 0 2.5rem 0.25rem rgba(255, 217, 77, 0.5); }
+.pad.blue.lit   { background-color: var(--blue-on);   box-shadow: 0 0 2.5rem 0.25rem rgba(94, 157, 255, 0.5); }
+
+/* Pads only feel pressable when it's the player's turn */
+body[data-state="playing"] .pad {
+  cursor: pointer;
+}
+
+body[data-state="playing"] .pad:active {
+  transform: scale(0.985);
+}
+
+.pad:focus-visible {
+  outline: 3px solid var(--cream);
+  outline-offset: 3px;
+}
+
+/* ---------- Hub ---------- */
+
+.hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 38%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--room);
+  box-shadow: 0 0 0 var(--gap) var(--shell);
+}
+
+.hub-label,
+.hub-level,
+.start {
+  display: none;
+}
+
+.hub-label {
+  font-size: calc(var(--size) * 0.036);
+  font-weight: 700;
+}
+
+.hub-level {
+  font-size: calc(var(--size) * 0.15);
+  font-weight: 800;
+  font-variation-settings: "opsz" 96;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+
+.start {
+  appearance: none;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.start:focus-visible {
+  outline: 3px solid var(--room);
+  outline-offset: -6px;
+}
+
+/* Idle: the whole hub is the Start button */
+body[data-state="idle"] .start {
   display: block;
-  width: 50%;
-  margin: auto;
-
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  font-size: calc(var(--size) * 0.068);
+  letter-spacing: -0.02em;
+  transition: background-color 0.15s ease;
 }
 
-.btn {
-  margin: 25px;
-  display: inline-block;
-  height: 200px;
-  width: 200px;
-  border: 10px solid black;
-  border-radius: 20%;
+body[data-state="idle"] .start:hover {
+  background-color: #F5E59F;
 }
 
-.game-over {
-  background-color: red;
-  opacity: 0.8;
+/* Playing: show the level */
+body[data-state="watching"] .hub-label,
+body[data-state="watching"] .hub-level,
+body[data-state="playing"] .hub-label,
+body[data-state="playing"] .hub-level {
+  display: block;
 }
 
-.red {
-  background-color: red;
+/* Game over: label plus a smaller replay button */
+body[data-state="over"] .hub-label,
+body[data-state="over"] .start {
+  display: block;
 }
 
-.green {
-  background-color: green;
+body[data-state="over"] .start {
+  margin-top: 0.4em;
+  padding: 0.35em 0.9em;
+  border-radius: 999px;
+  background: var(--room);
+  color: var(--cream);
+  font-size: calc(var(--size) * 0.036);
 }
 
-.blue {
-  background-color: blue;
+/* ---------- Status line ---------- */
+
+.status {
+  min-height: 1.5em;
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--muted);
+  text-align: center;
 }
 
-.yellow {
-  background-color: yellow;
+body[data-state="playing"] .status,
+body[data-state="over"] .status {
+  color: var(--cream);
 }
 
-.pressed {
-  box-shadow: 0 0 20px white;
-  background-color: grey;
+/* ---------- Game over shake ---------- */
+
+@keyframes shake {
+  0%, 100% { translate: 0; }
+  20% { translate: -10px; }
+  40% { translate: 8px; }
+  60% { translate: -5px; }
+  80% { translate: 3px; }
+}
+
+.console.shake {
+  animation: shake 0.45s ease;
+}
+
+/* ---------- Accessibility ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .console.shake {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
 }

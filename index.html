@@ -4,40 +4,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Simon</title>
+  <meta name="description" content="Pete Repeat, a memory game. Watch the sequence, repeat it, and see how far you can go.">
+  <meta name="theme-color" content="#011F3F">
+  <title>Pete Repeat</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2300142B'/%3E%3Cpath d='M15 3A12 12 0 0 0 3 15h12z' fill='%2345E38D'/%3E%3Cpath d='M17 3a12 12 0 0 1 12 12H17z' fill='%23FF5A6E'/%3E%3Cpath d='M15 29A12 12 0 0 1 3 17h12z' fill='%23FFD94D'/%3E%3Cpath d='M17 29a12 12 0 0 0 12-12H17z' fill='%235E9DFF'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2300142B'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23FEF2BF'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <link href="https://fonts.googleapis.com/css?family=Press+Start+2P" rel="stylesheet">
 </head>
 
-<body>
-  <h1 id="level-title">Press A Key to Start</h1>
-  <div class="container">
-    <div lass="row">
+<body data-state="idle">
+  <main class="stage">
 
-      <div type="button" id="green" class="btn green">
+    <header class="masthead">
+      <h1 class="title">Pete Repeat</h1>
+      <p class="best">Best <span id="best">0</span></p>
+    </header>
 
+    <section class="console" id="console" aria-label="Game board">
+      <div class="pads">
+        <button type="button" id="green" class="pad green" aria-label="Green"></button>
+        <button type="button" id="red" class="pad red" aria-label="Red"></button>
+        <button type="button" id="yellow" class="pad yellow" aria-label="Yellow"></button>
+        <button type="button" id="blue" class="pad blue" aria-label="Blue"></button>
       </div>
 
-      <div type="button" id="red" class="btn red">
-
+      <div class="hub">
+        <span class="hub-label" id="hub-label">Level</span>
+        <span class="hub-level" id="level-title">1</span>
+        <button type="button" class="start" id="start">Start</button>
       </div>
-    </div>
+    </section>
 
-    <div class="row">
+    <p class="status" id="status" role="status" aria-live="polite">Press Start or any key to play</p>
 
-      <div type="button" id="yellow" class="btn yellow">
+  </main>
 
-      </div>
-      <div type="button" id="blue" class="btn blue">
-
-      </div>
-
-    </div>
-
-  </div>
-
-<script src="https://code.jquery.com/jquery-4.0.0.js" integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U=" crossorigin="anonymous"></script>
-<script src="game.js"></script>
+  <script src="https://code.jquery.com/jquery-4.0.0.js" integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U=" crossorigin="anonymous"></script>
+  <script src="game.js"></script>
 </body>
 
 </html>
